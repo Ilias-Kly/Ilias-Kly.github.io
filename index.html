@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Encuentra los 19 elfos 🎄</title>
+<title>La búsqueda navideña 👑</title>
 
 <style>
 * {
@@ -120,7 +119,6 @@ header p {
 .photo.found {
     border: 4px solid #65e69b;
     opacity: .7;
-    cursor: default;
 }
 
 .photo.found::after {
@@ -149,26 +147,21 @@ header p {
 .photo[data-number="1"],
 .photo[data-number="5"],
 .photo[data-number="11"],
+.photo[data-number="12"],
 .photo[data-number="13"],
 .photo[data-number="14"],
 .photo[data-number="16"],
 .photo[data-number="17"],
 .photo[data-number="18"],
-.photo[data-number="19"],
-.photo[data-number= "12"] {
+.photo[data-number="19"] {
     border: 3px solid #FFD700;
-
     box-shadow:
         0 0 8px #FFD700,
         0 0 18px rgba(255, 215, 0, 0.8),
         0 0 30px rgba(255, 190, 0, 0.5);
-
     animation: goldenGlow 1.8s ease-in-out infinite alternate;
-
     z-index: 1;
 }
-
-/* RESPLANDOR DORADO ANIMADO */
 
 @keyframes goldenGlow {
     from {
@@ -177,7 +170,6 @@ header p {
             0 0 12px rgba(255, 215, 0, 0.7),
             0 0 20px rgba(255, 190, 0, 0.4);
     }
-
     to {
         box-shadow:
             0 0 12px #FFD700,
@@ -186,11 +178,12 @@ header p {
     }
 }
 
-/* CONSERVAR BORDE DORADO AL ENCONTRARLOS */
+/* CONSERVAR BORDE DORADO */
 
 .photo[data-number="1"].found,
 .photo[data-number="5"].found,
 .photo[data-number="11"].found,
+.photo[data-number="12"].found,
 .photo[data-number="13"].found,
 .photo[data-number="14"].found,
 .photo[data-number="16"].found,
@@ -199,12 +192,12 @@ header p {
 .photo[data-number="19"].found {
     border: 4px solid #FFD700;
     opacity: 1;
-    cursor: default;
 }
 
 .photo[data-number="1"].found::after,
 .photo[data-number="5"].found::after,
 .photo[data-number="11"].found::after,
+.photo[data-number="12"].found::after,
 .photo[data-number="13"].found::after,
 .photo[data-number="14"].found::after,
 .photo[data-number="16"].found::after,
@@ -213,6 +206,135 @@ header p {
 .photo[data-number="19"].found::after {
     background: #FFD700;
     color: #302500;
+}
+
+/* ANA BERRIO: REINA ABSOLUTA */
+
+.photo.tutora {
+    overflow: hidden;
+    isolation: isolate;
+    border: 5px solid #ffd700 !important;
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse at 50% 25%, #fff4b0 0%, #c58a18 28%, #4b0710 75%);
+    box-shadow:
+        0 0 12px #ffd700,
+        0 0 28px rgba(255, 190, 0, .95),
+        0 0 55px rgba(255, 40, 40, .75),
+        inset 0 0 22px rgba(255, 215, 0, .7);
+    animation: royalGlow 1.15s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+.photo.tutora::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 5% 10% 0;
+    border: 7px ridge #ffd700;
+    border-bottom: 0;
+    border-radius: 48% 48% 8px 8px;
+    background: linear-gradient(90deg, #5b0710, #c51f2b 45%, #650914);
+    box-shadow: inset 0 0 25px #ffcf33, 0 0 18px #ffd700;
+}
+
+.photo.tutora img {
+    position: relative;
+    z-index: 1;
+    width: 76%;
+    height: 72%;
+    margin: 18% auto 0;
+    object-fit: cover;
+    object-position: center;
+    border: 5px solid #ffd700;
+    border-radius: 48% 48% 12px 12px;
+    box-shadow: 0 0 18px #fff0a0, 0 0 28px #ffd700;
+}
+
+.royal-decoration {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+    text-align: center;
+}
+
+.royal-crown {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1;
+    filter: drop-shadow(0 0 5px #fff2a0)
+            drop-shadow(0 0 12px #ffd700);
+}
+
+.royal-scepter {
+    position: absolute;
+    right: 3%;
+    top: 42%;
+    font-size: clamp(22px, 4vw, 38px);
+    transform: rotate(18deg);
+    filter: drop-shadow(0 0 7px #ffd700);
+}
+
+.royal-jewel {
+    position: absolute;
+    left: 4%;
+    top: 43%;
+    font-size: clamp(20px, 3.5vw, 32px);
+    filter: drop-shadow(0 0 8px #fff);
+}
+
+.royal-plaque {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: 3%;
+    padding: 6px 3px;
+    border: 2px ridge #fff0a0;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #5a0710, #a90e1b, #5a0710);
+    color: #ffe98a;
+    font-size: clamp(9px, 1.6vw, 14px);
+    font-weight: 900;
+    letter-spacing: .8px;
+    text-shadow: 0 1px 3px #000;
+    box-shadow: 0 0 12px #ffd700;
+}
+
+.photo.tutora.found {
+    opacity: 1;
+    border-color: #fff2a0 !important;
+}
+
+.photo.tutora.found::after {
+    z-index: 5;
+    background: #65e69b;
+    color: #102017;
+    border: 2px solid white;
+}
+
+@keyframes royalGlow {
+    from {
+        box-shadow:
+            0 0 12px #ffd700,
+            0 0 28px rgba(255,190,0,.8),
+            0 0 40px rgba(255,40,40,.5);
+    }
+    to {
+        box-shadow:
+            0 0 22px #fff0a0,
+            0 0 45px #ffd700,
+            0 0 65px rgba(255,40,40,.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo.tutora {
+        animation: none;
+    }
 }
 
 /* MENSAJES */
@@ -251,6 +373,10 @@ button {
     margin-top: 20px;
 }
 
+button:hover {
+    background: #8affb7;
+}
+
 @media(max-width: 600px) {
     .grid {
         grid-template-columns: repeat(3, 1fr);
@@ -272,15 +398,15 @@ button {
 <body>
 
 <header>
-    <h1>🎄 Encuentra los elfos</h1>
-    <p>Hay 19 elfos escondidos. ¿Serás capaz de encontrarlos todos?</p>
+    <h1>🎄 La búsqueda navideña</h1>
+    <p>Hay 19 elfos escondidos… y la mismísima reina Ana Berrio. ¿Podrás encontrarla?</p>
 </header>
 
 <div class="stats">
 
     <div class="stat">
         ENCONTRADOS
-        <span id="found">0/19</span>
+        <span id="found">0/20</span>
     </div>
 
     <div class="stat">
@@ -298,7 +424,7 @@ button {
 <main class="game">
 
     <div class="question">
-        🔎 Busca los 19 elfos
+        🔎 Encuentra los 19 elfos y a SU MAJESTAD
     </div>
 
     <div class="progress">
@@ -313,7 +439,7 @@ button {
 
     <div id="result">
         <h2>🎉 ¡ENHORABUENA!</h2>
-        <p>Has encontrado los 19 elfos.</p>
+        <p>¡Has encontrado los 19 elfos y a SU MAJESTAD ANA BERRIO!</p>
         <p id="finalTime"></p>
         <p id="finalScore"></p>
         <button onclick="restart()">Volver a jugar</button>
@@ -323,7 +449,9 @@ button {
 
 <script>
 
-const TOTAL = 19;
+const TOTAL = 20;
+const SPECIAL_POINTS = 1000;
+const NORMAL_POINTS = 100;
 
 let found = 0;
 let score = 0;
@@ -334,7 +462,12 @@ let finished = false;
 
 const grid = document.getElementById("grid");
 
-// CREAR LAS 19 FOTOGRAFÍAS EN ORDEN
+const images = [
+    ...Array.from({ length: 19 }, (_, i) => `foto${i + 1}.jpg`),
+    "anaberrio.jpg"
+];
+
+// CREAR LAS 20 FOTOGRAFÍAS
 
 for (let i = 1; i <= TOTAL; i++) {
 
@@ -344,31 +477,72 @@ for (let i = 1; i <= TOTAL; i++) {
 
     const img = document.createElement("img");
 
-    img.src = `foto${i}.jpg`;
-    img.alt = `Elfo ${i}`;
+    img.src = images[i - 1];
+    img.alt = i === 20 ? "Tutora Ana Berrio" : `Elfo ${i}`;
+
+    if (i === 20) {
+        card.classList.add("tutora");
+    }
 
     card.appendChild(img);
+
+    if (i === 20) {
+        const royalDecoration = document.createElement("div");
+        royalDecoration.className = "royal-decoration";
+        royalDecoration.innerHTML = `
+            <span class="royal-crown" aria-hidden="true">👑</span>
+            <span class="royal-scepter" aria-hidden="true">⚜️</span>
+            <span class="royal-jewel" aria-hidden="true">💎</span>
+            <span class="royal-plaque">SU MAJESTAD ANA BERRIO</span>
+        `;
+        card.appendChild(royalDecoration);
+        card.setAttribute(
+            "aria-label",
+            "Su Majestad Ana Berrio: objetivo especial de 1000 puntos"
+        );
+    }
 
     card.addEventListener("click", () => findElf(card));
 
     grid.appendChild(card);
 }
 
-// ENCONTRAR UN ELFO
+// MARCAR O DESMARCAR UN OBJETIVO
 
 function findElf(card) {
 
-    if (finished || card.classList.contains("found")) return;
+    if (finished) return;
 
     if (!started) {
         started = true;
         timer = setInterval(updateTimer, 1000);
     }
 
-    card.classList.add("found");
+    const number = Number(card.dataset.number);
+    const points = number === 20 ? SPECIAL_POINTS : NORMAL_POINTS;
 
-    found++;
-    score += 100;
+    if (card.classList.contains("found")) {
+
+        card.classList.remove("found");
+
+        found--;
+        score -= points;
+
+        document.getElementById("message").textContent =
+            "↩️ Objetivo desmarcado. Puedes volver a encontrarlo.";
+
+    } else {
+
+        card.classList.add("found");
+
+        found++;
+        score += points;
+
+        document.getElementById("message").textContent =
+            number === 20
+                ? "👑 ¡HAS ENCONTRADO A SU MAJESTAD ANA BERRIO! +1000 PUNTOS"
+                : `🎄 ¡Elfo encontrado! +${points} puntos`;
+    }
 
     document.getElementById("found").textContent =
         `${found}/${TOTAL}`;
@@ -377,11 +551,6 @@ function findElf(card) {
 
     document.getElementById("progressBar").style.width =
         `${(found / TOTAL) * 100}%`;
-
-    document.getElementById("message").textContent =
-        `¡Elfo encontrado! ${found} de ${TOTAL}`;
-
-    // VICTORIA
 
     if (found === TOTAL) {
         win();
@@ -419,7 +588,7 @@ function win() {
         "Puntuación: " + score + " puntos";
 
     document.getElementById("message").textContent =
-        "¡Has encontrado todos los elfos! 🎄";
+        "¡Has encontrado todos los objetivos! 🎄";
 
     document.getElementById("result").scrollIntoView({
         behavior: "smooth",
@@ -439,7 +608,7 @@ function restart() {
 
     clearInterval(timer);
 
-    document.getElementById("found").textContent = "0/19";
+    document.getElementById("found").textContent = "0/20";
     document.getElementById("score").textContent = "0";
     document.getElementById("time").textContent = "00:00";
     document.getElementById("progressBar").style.width = "0%";
