@@ -144,6 +144,78 @@ header p {
     transform: none;
 }
 
+/* ELFOS ESPECIALES DORADOS */
+
+.photo[data-number="1"],
+.photo[data-number="5"],
+.photo[data-number="11"],
+.photo[data-number="13"],
+.photo[data-number="14"],
+.photo[data-number="16"],
+.photo[data-number="17"],
+.photo[data-number="18"],
+.photo[data-number="19"] {
+    border: 3px solid #FFD700;
+
+    box-shadow:
+        0 0 8px #FFD700,
+        0 0 18px rgba(255, 215, 0, 0.8),
+        0 0 30px rgba(255, 190, 0, 0.5);
+
+    animation: goldenGlow 1.8s ease-in-out infinite alternate;
+
+    z-index: 1;
+}
+
+/* RESPLANDOR DORADO ANIMADO */
+
+@keyframes goldenGlow {
+    from {
+        box-shadow:
+            0 0 5px #FFD700,
+            0 0 12px rgba(255, 215, 0, 0.7),
+            0 0 20px rgba(255, 190, 0, 0.4);
+    }
+
+    to {
+        box-shadow:
+            0 0 12px #FFD700,
+            0 0 25px #FFD700,
+            0 0 40px rgba(255, 190, 0, 0.9);
+    }
+}
+
+/* CONSERVAR BORDE DORADO AL ENCONTRARLOS */
+
+.photo[data-number="1"].found,
+.photo[data-number="5"].found,
+.photo[data-number="11"].found,
+.photo[data-number="13"].found,
+.photo[data-number="14"].found,
+.photo[data-number="16"].found,
+.photo[data-number="17"].found,
+.photo[data-number="18"].found,
+.photo[data-number="19"].found {
+    border: 4px solid #FFD700;
+    opacity: 1;
+    cursor: default;
+}
+
+.photo[data-number="1"].found::after,
+.photo[data-number="5"].found::after,
+.photo[data-number="11"].found::after,
+.photo[data-number="13"].found::after,
+.photo[data-number="14"].found::after,
+.photo[data-number="16"].found::after,
+.photo[data-number="17"].found::after,
+.photo[data-number="18"].found::after,
+.photo[data-number="19"].found::after {
+    background: #FFD700;
+    color: #302500;
+}
+
+/* MENSAJES */
+
 #message {
     text-align: center;
     font-size: 19px;
@@ -261,7 +333,8 @@ let finished = false;
 
 const grid = document.getElementById("grid");
 
-// Crear las 19 fotografías EN ORDEN
+// CREAR LAS 19 FOTOGRAFÍAS EN ORDEN
+
 for (let i = 1; i <= TOTAL; i++) {
 
     const card = document.createElement("div");
@@ -280,7 +353,8 @@ for (let i = 1; i <= TOTAL; i++) {
     grid.appendChild(card);
 }
 
-// Encontrar un elfo
+// ENCONTRAR UN ELFO
+
 function findElf(card) {
 
     if (finished || card.classList.contains("found")) return;
@@ -306,13 +380,15 @@ function findElf(card) {
     document.getElementById("message").textContent =
         `¡Elfo encontrado! ${found} de ${TOTAL}`;
 
-    // Victoria
+    // VICTORIA
+
     if (found === TOTAL) {
         win();
     }
 }
 
-// Cronómetro
+// CRONÓMETRO
+
 function updateTimer() {
 
     seconds++;
@@ -325,7 +401,8 @@ function updateTimer() {
         String(secs).padStart(2, "0");
 }
 
-// Victoria
+// VICTORIA
+
 function win() {
 
     finished = true;
@@ -349,7 +426,8 @@ function win() {
     });
 }
 
-// Reiniciar juego
+// REINICIAR JUEGO
+
 function restart() {
 
     found = 0;
@@ -364,6 +442,7 @@ function restart() {
     document.getElementById("score").textContent = "0";
     document.getElementById("time").textContent = "00:00";
     document.getElementById("progressBar").style.width = "0%";
+
     document.getElementById("message").textContent =
         "¡Encuentra todas las fotografías!";
 
