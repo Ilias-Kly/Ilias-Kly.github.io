@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuentra los 19 elfos 🎄</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101812;
+    color: white;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: clamp(30px, 6vw, 46px);
+    color: #65e69b;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #b6c8bc;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: #1d2b22;
+    border: 1px solid #344d3c;
+    padding: 14px 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat span {
+    display: block;
+    font-size: 23px;
+    color: #65e69b;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.game {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.question {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.progress {
+    max-width: 500px;
+    margin: 0 auto 25px;
+    height: 10px;
+    background: #29392e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #65e69b;
+    transition: width .3s;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.photo {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 3px solid #344d3c;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #26382c;
+    position: relative;
+    transition: .2s;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo:hover {
+    transform: scale(1.025);
+    border-color: #65e69b;
+}
+
+.photo.found {
+    border: 4px solid #65e69b;
+    opacity: .7;
+    cursor: default;
+}
+
+.photo.found::after {
+    content: "✓";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #65e69b;
+    color: #102017;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.photo.found:hover {
+    transform: none;
+}
+
+#message {
+    text-align: center;
+    font-size: 19px;
+    margin: 20px 0;
+    min-height: 28px;
+}
+
+#result {
+    display: none;
+    background: #1d2b22;
+    border: 1px solid #344d3c;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    margin: 25px auto;
+}
+
+#result h2 {
+    color: #65e69b;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #65e69b;
+    color: #102017;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .photo {
+        border-width: 2px;
+        border-radius: 8px;
+    }
+
+    .stat {
+        padding: 12px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎄 Encuentra los elfos</h1>
+    <p>Hay 19 elfos escondidos. ¿Serás capaz de encontrarlos todos?</p>
+</header>
+
+<div class="stats">
+
+    <div class="stat">
+        ENCONTRADOS
+        <span id="found">0/19</span>
+    </div>
+
+    <div class="stat">
+        TIEMPO
+        <span id="time">00:00</span>
+    </div>
+
+    <div class="stat">
+        PUNTOS
+        <span id="score">0</span>
+    </div>
+
+</div>
+
+<main class="game">
+
+    <div class="question">
+        🔎 Busca los 19 elfos
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div id="message">
+        ¡Encuentra todas las fotografías!
+    </div>
+
+    <div id="result">
+        <h2>🎉 ¡ENHORABUENA!</h2>
+        <p>Has encontrado los 19 elfos.</p>
+        <p id="finalTime"></p>
+        <p id="finalScore"></p>
+        <button onclick="restart()">Volver a jugar</button>
+    </div>
+
+</main>
+
+<script>
+
+const TOTAL = 19;
+
+let found = 0;
+let score = 0;
+let seconds = 0;
+let timer = null;
+let started = false;
+let finished = false;
+
+const grid = document.getElementById("grid");
+
+// Crear las 19 fotografías EN ORDEN
+for (let i = 1; i <= TOTAL; i++) {
+
+    const card = document.createElement("div");
+    card.className = "photo";
+    card.dataset.number = i;
+
+    const img = document.createElement("img");
+
+    img.src = `foto${i}.jpg`;
+    img.alt = `Elfo ${i}`;
+
+    card.appendChild(img);
+
+    card.addEventListener("click", () => findElf(card));
+
+    grid.appendChild(card);
+}
+
+// Encontrar un elfo
+function findElf(card) {
+
+    if (finished || card.classList.contains("found")) return;
+
+    if (!started) {
+        started = true;
+        timer = setInterval(updateTimer, 1000);
+    }
+
+    card.classList.add("found");
+
+    found++;
+    score += 100;
+
+    document.getElementById("found").textContent =
+        `${found}/${TOTAL}`;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("progressBar").style.width =
+        `${(found / TOTAL) * 100}%`;
+
+    document.getElementById("message").textContent =
+        `¡Elfo encontrado! ${found} de ${TOTAL}`;
+
+    // Victoria
+    if (found === TOTAL) {
+        win();
+    }
+}
+
+// Cronómetro
+function updateTimer() {
+
+    seconds++;
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+
+    document.getElementById("time").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(secs).padStart(2, "0");
+}
+
+// Victoria
+function win() {
+
+    finished = true;
+
+    clearInterval(timer);
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("finalTime").textContent =
+        "Tiempo: " + document.getElementById("time").textContent;
+
+    document.getElementById("finalScore").textContent =
+        "Puntuación: " + score + " puntos";
+
+    document.getElementById("message").textContent =
+        "¡Has encontrado todos los elfos! 🎄";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// Reiniciar juego
+function restart() {
+
+    found = 0;
+    score = 0;
+    seconds = 0;
+    started = false;
+    finished = false;
+
+    clearInterval(timer);
+
+    document.getElementById("found").textContent = "0/19";
+    document.getElementById("score").textContent = "0";
+    document.getElementById("time").textContent = "00:00";
+    document.getElementById("progressBar").style.width = "0%";
+    document.getElementById("message").textContent =
+        "¡Encuentra todas las fotografías!";
+
+    document.getElementById("result").style.display = "none";
+
+    document.querySelectorAll(".photo").forEach(card => {
+        card.classList.remove("found");
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
